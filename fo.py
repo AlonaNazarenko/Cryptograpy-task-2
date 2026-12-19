@@ -13,7 +13,6 @@ def _bits_to_bytes(bits):
 
 
 def H_r(sigma, m=M):
-    """r = H(σ) ∈ {0,1}^m через SHAKE-128."""
     digest = hashlib.shake_128(b"FO-r|" + _bits_to_bytes(sigma)).digest((m + 7) // 8)
     return np.unpackbits(np.frombuffer(digest, dtype=np.uint8))[:m].astype(np.int64)
 

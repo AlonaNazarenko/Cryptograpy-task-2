@@ -38,7 +38,7 @@ def part_b_noise():
     def nz(col):  
         pts = [(r[0], r[col]) for r in rows if r[col] > 0]
         return [p[0] for p in pts], [p[1] for p in pts]
-       ax.semilogy(*nz(2), "-", label="теорія (точна згортка), μ=0")
+    ax.semilogy(*nz(2), "-", label="теорія (точна згортка), μ=0")
     ax.semilogy(*nz(4), "--", label="теорія (точна згортка), μ=1")
     ax.semilogy(*nz(1), "o", label="емпірично, μ=0")
     ax.semilogy(*nz(3), "s", label="емпірично, μ=1")

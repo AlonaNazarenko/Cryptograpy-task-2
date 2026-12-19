@@ -1,6 +1,3 @@
-"""
-Тести сценарію 2.2.  Запуск:  python -m unittest -v test_scenario_2_2
-"""
 import unittest
 import numpy as np
 
@@ -24,18 +21,15 @@ class TestRegevScheme(unittest.TestCase):
         self.assertTrue(np.all((c - x) % regev.Q == 0))
 
     def test_boundary_asymmetry(self):
-        """μ=1 розшифровується правильно лише при -63 ≤ e^T r ≤ 64."""
         for val, expect in [(-64, 0), (-63, 1), (64, 1), (65, 0)]:
             d = regev.centered(val + 128)
             got = 0 if abs(int(d)) <= 64 else 1
             self.assertEqual(got, expect, msg=f"e^T r = {val}")
 
     def test_theory_matches_bound(self):
-        # η=2,4: mη ≤ 64 ⇒ для μ=0 помилок немає
         for eta in (2, 4):
             p0, _ = regev.theoretical_failure_rate(eta)
             self.assertEqual(p0, 0.0)
-        # η=4, μ=1: можлива лише подія e^T r = -64
         _, p1 = regev.theoretical_failure_rate(4)
         self.assertGreater(p1, 0.0)
 
@@ -104,7 +98,7 @@ class TestFujisakiOkamoto(unittest.TestCase):
         K_bad, ok = fo.decaps(self.sk, (u, v2), return_flag=True)
         self.assertFalse(ok)
         self.assertNotEqual(K_bad, K)
-        self.assertEqual(len(K_bad), 32)   # неявне відхилення: ключ, а не помилка
+        self.assertEqual(len(K_bad), 32)   
 
     def test_binary_search_gets_no_signal(self):
         trace = fo.attack_on_fo(self.sk, i=3)
