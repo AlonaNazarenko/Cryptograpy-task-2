@@ -1,0 +1,18 @@
+test_scenario_2_2 (unittest.loader._FailedTest) ... ERROR
+
+======================================================================
+ERROR: test_scenario_2_2 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_scenario_2_2
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/unittest/loader.py", line 154, in loadTestsFromName
+    module = __import__(module_name)
+  File "/Users/alona/Downloads/scenario_2_2/test_scenario_2_2.py", line 5, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
