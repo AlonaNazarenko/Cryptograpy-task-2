@@ -1,18 +1,17 @@
-test_scenario_2_2 (unittest.loader._FailedTest) ... ERROR
+test_attack_recovers_e_and_s_on_50_keys (test_scenario_2_2.TestDecryptionFailureAttack.test_attack_recovers_e_and_s_on_50_keys) ... ok
+test_attack_ciphertexts_rejected (test_scenario_2_2.TestFujisakiOkamoto.test_attack_ciphertexts_rejected) ... ok
+test_binary_search_gets_no_signal (test_scenario_2_2.TestFujisakiOkamoto.test_binary_search_gets_no_signal) ... ok
+test_honest_roundtrip (test_scenario_2_2.TestFujisakiOkamoto.test_honest_roundtrip) ... ok
+test_random_delta_rejected (test_scenario_2_2.TestFujisakiOkamoto.test_random_delta_rejected) ... ok
+test_tampered_honest_ct_rejected_with_implicit_key (test_scenario_2_2.TestFujisakiOkamoto.test_tampered_honest_ct_rejected_with_implicit_key) ... ok
+test_inconsistent (test_scenario_2_2.TestGaussModP.test_inconsistent) ... ok
+test_solve (test_scenario_2_2.TestGaussModP.test_solve) ... ok
+test_boundary_asymmetry (test_scenario_2_2.TestRegevScheme.test_boundary_asymmetry) ... ok
+test_centered_range (test_scenario_2_2.TestRegevScheme.test_centered_range) ... ok
+test_correctness_small_noise (test_scenario_2_2.TestRegevScheme.test_correctness_small_noise) ... ok
+test_theory_matches_bound (test_scenario_2_2.TestRegevScheme.test_theory_matches_bound) ... ok
 
-======================================================================
-ERROR: test_scenario_2_2 (unittest.loader._FailedTest)
 ----------------------------------------------------------------------
-ImportError: Failed to import test module: test_scenario_2_2
-Traceback (most recent call last):
-  File "/Library/Frameworks/Python.framework/Versions/3.8/lib/python3.8/unittest/loader.py", line 154, in loadTestsFromName
-    module = __import__(module_name)
-  File "/Users/alona/Downloads/scenario_2_2/test_scenario_2_2.py", line 5, in <module>
-    import numpy as np
-ModuleNotFoundError: No module named 'numpy'
+Ran 12 tests in 0.200s
 
-
-----------------------------------------------------------------------
-Ran 1 test in 0.000s
-
-FAILED (errors=1)
+OK
