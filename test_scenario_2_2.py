@@ -32,6 +32,11 @@ class TestRegevScheme(unittest.TestCase):
             self.assertEqual(p0, 0.0)
         _, p1 = regev.theoretical_failure_rate(4)
         self.assertGreater(p1, 0.0)
+    
+    def test_theory_wraparound(self):
+        p0, p1 = regev.theoretical_failure_rate(100)
+        self.assertAlmostEqual(p0, 0.5, delta=0.01)
+        self.assertAlmostEqual(p1, 0.5, delta=0.01)
 
 
 class TestGaussModP(unittest.TestCase):
@@ -46,6 +51,21 @@ class TestGaussModP(unittest.TestCase):
     def test_inconsistent(self):
         A = np.array([[1, 0], [0, 1], [1, 1]])
         self.assertIsNone(regev.solve_mod_p(A, np.array([1, 1, 5])))
+
+    
+    def test_matches_sympy(self):
+        from sympy import Matrix
+        rng = np.random.default_rng(5)
+        for _ in range(50):
+            pk, s, e = regev.keygen(eta=5, rng=rng)
+            A, b = pk
+            y = (b - e) % regev.Q
+            A8 = Matrix(A[:8].tolist())
+            if A8.det() % regev.Q == 0:
+                continue
+            x_sympy = (A8.inv_mod(regev.Q) * Matrix(y[:8].tolist())).applyfunc(
+                lambda t: t % regev.Q)
+            self.assertEqual([int(t) for t in x_sympy], regev.solve_mod_p(A, y).tolist())
 
 
 class TestDecryptionFailureAttack(unittest.TestCase):

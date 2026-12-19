@@ -33,6 +33,14 @@ def part_b_noise():
         rows.append((eta, e0, t0, e1, t1))
         log(f"{eta:>3} | {regev.M * eta:>13} | {e0:>10.2e} | {t0:>10.2e} | {e1:>10.2e} | {t1:>10.2e}")
 
+      
+    crng = np.random.default_rng(SEED + 10)
+    R = (np.arange(2 ** regev.M)[:, None] >> np.arange(regev.M)) & 1
+    ps = np.array([np.mean(np.abs(R @ crng.integers(-12, 13, regev.M)) > 64)
+                   for _ in range(4000)])
+    log(f"η=12, 4000 ключів: частка ключів з P_fail>0 = {np.mean(ps > 0):.2f}, "
+        f"похибка середнього = {ps.std() / np.sqrt(len(ps)):.1e}")
+    
     eta_arr = np.array(etas)
     fig, ax = plt.subplots(figsize=(6.5, 4))
     def nz(col):  

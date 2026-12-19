@@ -5,13 +5,15 @@ test_honest_roundtrip (test_scenario_2_2.TestFujisakiOkamoto.test_honest_roundtr
 test_random_delta_rejected (test_scenario_2_2.TestFujisakiOkamoto.test_random_delta_rejected) ... ok
 test_tampered_honest_ct_rejected_with_implicit_key (test_scenario_2_2.TestFujisakiOkamoto.test_tampered_honest_ct_rejected_with_implicit_key) ... ok
 test_inconsistent (test_scenario_2_2.TestGaussModP.test_inconsistent) ... ok
+test_matches_sympy (test_scenario_2_2.TestGaussModP.test_matches_sympy) ... ok
 test_solve (test_scenario_2_2.TestGaussModP.test_solve) ... ok
 test_boundary_asymmetry (test_scenario_2_2.TestRegevScheme.test_boundary_asymmetry) ... ok
 test_centered_range (test_scenario_2_2.TestRegevScheme.test_centered_range) ... ok
 test_correctness_small_noise (test_scenario_2_2.TestRegevScheme.test_correctness_small_noise) ... ok
 test_theory_matches_bound (test_scenario_2_2.TestRegevScheme.test_theory_matches_bound) ... ok
+test_theory_wraparound (test_scenario_2_2.TestRegevScheme.test_theory_wraparound) ... ok
 
 ----------------------------------------------------------------------
-Ran 12 tests in 0.200s
+Ran 14 tests in 0.820s
 
 OK
